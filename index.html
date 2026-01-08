@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depchun Snack - Cireng & Risol Mayo</title>
+    
+    <!-- Google Fonts: Poppins (Modern) & Fredoka (Playful) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            /* Palette Warna: Krem, Coklat, Kuning Keemasan, Hijau Lembut */
+            --primary-color: #F4A261; /* Golden Orange/Yellowish - Food color */
+            --primary-dark: #E76F51; /* Burnt Orange - Hover state */
+            --secondary-color: #FEFAE0; /* Creamy White - Background */
+            --accent-brown: #6D4C41; /* Warm Brown - Text/Footer */
+            --accent-green: #81C784; /* Soft Green - Halal/Fresh */
+            --text-dark: #2C3333;
+            --text-light: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka', sans-serif; /* Font yang lebih playful untuk judul */
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--accent-brown);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--accent-brown);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--accent-brown);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://z-cdn-media.chatglm.cn/files/02b4f42c-08b5-4868-907a-b7ff7281101e.jpeg?auth_key=1867849436-50f744059c58487b900143b5e9842bdf-0-2b4372bb93926cf49a1ddb7e38ebcdc1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            color: var(--text-light);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* --- PRODUCT SECTION --- */
+        #products {
+            background-color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--accent-brown);
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--secondary-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .product-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent-green);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            color: var(--accent-brown);
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .icons-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+        }
+
+        .icons-row i {
+            margin-right: 5px;
+        }
+
+        /* --- FLYER SECTION --- */
+        #flyer {
+            background-color: #FFF3E0;
+        }
+
+        .flyer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .flyer-preview {
+            max-width: 500px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+            transition: var(--transition);
+            background: white;
+            padding: 10px;
+        }
+
+        .flyer-preview:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .flyer-preview img {
+            border-radius: 15px;
+            width: 100%;
+            height: auto;
+        }
+
+        .flyer-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* --- VIDEO SECTION --- */
+        #video {
+            background-color: #fff;
+        }
+
+        .video-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #000;
+            aspect-ratio: 16/9; /* Standard YouTube */
+        }
+        
+        /* Mobile specific aspect ratio adjustment for Shorts feel if needed, 
+           but 16/9 is safer for embedding on web without black bars usually. */
+        @media (max-width: 600px) {
+             .video-wrapper {
+                 aspect-ratio: 9/16; /* Vertical on mobile for Shorts */
+                 max-height: 500px;
+             }
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-caption {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .video-caption a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* --- VALUE / TESTIMONIAL SECTION --- */
+        #features {
+            background-color: var(--secondary-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #FFF8E1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .feature-item h4 {
+            color: var(--accent-brown);
+            margin-bottom: 10px;
+        }
+
+        /* --- CTA / FOOTER --- */
+        footer {
+            background-color: var(--accent-brown);
+            color: white;
+            padding: 60px 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative circle */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .cta-content {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            background: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: 0.4s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fa-solid fa-utensils"></i> Si Depchun
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#flyer">Promo</a></li>
+                    <li><a href="#video">Video</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Cireng Isi & Risol Mayo – Gurihnya Bikin Nagih!</h1>
+                <p>Camilan homemade, isi melimpah, dan cocok untuk semua suasana. Rasakan sensasi kriuk di luar dan lumer di dalam.</p>
+                <a href="#products" class="btn btn-primary">Lihat Produk</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="products" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Menu Favorit</h2>
+                <span></span>
+            </div>
+
+            <div class="product-grid">
+                <!-- Cireng Card -->
+                <div class="product-card reveal">
+                    <div class="product-img">
+                        <!-- Using IMG_8200.jpeg for Cireng aesthetic -->
+                        <img src="https://z-cdn-media.chatglm.cn/files/0c845a89-528a-4cae-ab82-92be2918ccdf.jpeg?auth_key=1867849436-b973f10ba3424e6dbaa4af772c703376-0-c3ecae8217f4cd9fca5b90f2af488263" alt="Cireng Isi">
+                        <div class="badge"><i class="fa-solid fa-star"></i> Best Seller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Cireng Isi</h3>
+                        <p>Tepung aci yang digoreng hingga kuning keemasan. Isi aneka topping pilihan seperti Keju, Ayam Suwir, dan Sosis.</p>
+                        <div class="icons-row">
+                            <span><i class="fa-solid fa-check-circle"></i> Halal</span>
+                            <span><i class="fa-solid fa-heart"></i> Homemade</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risol Mayo Card -->
+                <div class="product-card reveal">
+                    <div class="product-img">
+                        <!-- Using IMG_8199.jpeg for Risol Mayo aesthetic -->
+                        <img src="https://z-cdn-media.chatglm.cn/files/02b4f42c-08b5-4868-907a-b7ff7281101e.jpeg?auth_key=1867849436-50f744059c58487b900143b5e9842bdf-0-2b4372bb93926cf49a1ddb7e38ebcdc1" alt="Risol Mayo Isi">
+                        <div class="badge"><i class="fa-solid fa-fire"></i> Creamy</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Risol Mayo Isi</h3>
+                        <p>Kombinasi Smoked Beef, Telur Rebus, dan Mayo creamy yang lumer banget di mulut. Digoreng fresh saat pesanan.</p>
+                        <div class="icons-row">
+                            <span><i class="fa-solid fa-check-circle"></i> Halal</span>
+                            <span><i class="fa-solid fa-heart"></i> Homemade</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flyer Promosi Section -->
+    <section id="flyer" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Promo Spesial</h2>
+                <span></span>
+            </div>
+            
+            <div class="flyer-container reveal">
+                <!-- Using the provided Poster image -->
+                <div class="flyer-preview">
+                    <img src="https://z-cdn-media.chatglm.cn/files/30a4374d-34bb-4d33-97bb-b02decba6c60.png?auth_key=1867849436-2da6182b2f7545dbabdfb468b21c5996-0-50264544b7eae6f20bbb06c422d3e292" alt="Menu Warung Si Depchun Flyer">
+                </div>
+                
+                <div class="flyer-actions">
+                    <a href="https://drive.google.com/drive/folders/1IOYMSvy2l68wkQ74OWuAl6MD_4B7_s5T" target="_blank" class="btn btn-outline">
+                        <i class="fa-brands fa-google-drive"></i> Lihat Flyer Lengkap
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1IOYMSvy2l68wkQ74OWuAl6MD_4B7_s5T" target="_blank" class="btn btn-primary">
+                        <i class="fa-solid fa-download"></i> Download Flyer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Promosi Section -->
+    <section id="video" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Serunya Makan Depchun</h2>
+                <span></span>
+            </div>
+            
+            <div class="video-wrapper reveal">
+                <!-- Embedding YouTube Shorts/Video -->
+                <iframe src="https://www.youtube.com/embed/_eli0J1LUxM" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            
+            <div class="video-caption reveal">
+                <p>Lihat gimana lumer & kriuknya camilan kami! <br>
+                <a href="https://youtube.com/shorts/_eli0J1LUxM?si=e5eYF9Ht06UwyyVD" target="_blank"><i class="fa-brands fa-youtube"></i> Kunjungi Channel Kami</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value / Features Section -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                    <h4>Isi Banyak & Lumer</h4>
+                    <p>Tidak pelit filling, setiap gigitan terasa rasa isinya yang melimpah.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                    <h4>Digoreng Fresh</h4>
+                    <p>Dipesan baru digoreng, menjamin kerenyahan maksimal saat sampai ke tangan Anda.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <h4>Harga Ramah</h4>
+                    <p>Dijual dengan harga mulai 10K saja, cocok untuk jajan anak-anak hingga kantong mahasiswa.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-face-smile"></i></div>
+                    <h4>Cocok Untuk Semua</h4>
+                    <p>Teman minum teh, teman nugas, atau camilan arisan. Semua suka!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer id="contact">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2>Sekali coba, pasti pengen lagi!</h2>
+                <p>Jangan sampai kehabisan, pesan sekarang juga sebelum kehabisan stok harian.</p>
+            </div>
+            
+            <div class="footer-links reveal">
+                <a href="https://wa.me/628585700458" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Kami
+                </a>
+                <a href="https://drive.google.com/drive/folders/1IOYMSvy2l68wkQ74OWuAl6MD_4B7_s5T" target="_blank">
+                    <i class="fa-brands fa-google-drive"></i> Google Drive Asset
+                </a>
+                <a href="https://depcuvusite.com" target="_blank">
+                    <i class="fa-solid fa-globe"></i> depcuvusite.com
+                </a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Warung Si Depchun. Dibuat dengan <i class="fa-solid fa-heart" style="color: var(--primary-color);"></i> untuk pecinta kuliner.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Toggle icon shape
+            const icon = mobileBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Scroll Animation (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.15, // Trigger when 15% of element is visible
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 3. Smooth Scroll for Anchor Links (Fallback for older browsers)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    const headerOffset = 70;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
